@@ -1,0 +1,19 @@
+const express = require("express");
+const router = express.Router();
+const {
+  createUser, getUsers, getUser,
+  updateUser, deleteUser, loginUser
+} = require("../controllers/userController");
+const auth = require("../middleware/auth");
+
+// Public
+router.post("/", createUser);
+router.post("/login", loginUser);
+
+// Protected
+router.get("/", auth, getUsers);
+router.get("/:id", auth, getUser);
+router.put("/:id", auth, updateUser);
+router.delete("/:id", auth, deleteUser);
+
+module.exports = router;
